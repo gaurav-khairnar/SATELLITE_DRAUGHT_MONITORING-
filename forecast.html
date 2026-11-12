@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-i18n="forecast.forecast_india_drought_monit">Forecast | India Drought Monitor</title>
+<meta name="description" content="Short-range Combined Drought Index forecasts for India - 7, 15 and 30 day outlooks on a live interactive map."/>
+<link rel="canonical" href="https://indiadroughtmonitor.in/forecast.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="India Drought Monitor"/>
+<meta property="og:title" content="Forecast | India Drought Monitor"/>
+<meta property="og:description" content="Short-range Combined Drought Index forecasts for India - 7, 15 and 30 day outlooks on a live interactive map."/>
+<meta property="og:url" content="https://indiadroughtmonitor.in/forecast.html"/>
+<meta property="og:image" content="https://indiadroughtmonitor.in/assets/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Forecast | India Drought Monitor"/>
+<meta name="twitter:description" content="Short-range Combined Drought Index forecasts for India - 7, 15 and 30 day outlooks on a live interactive map."/>
+<meta name="twitter:image" content="https://indiadroughtmonitor.in/assets/og-image.png"/>
+<link href="favicon.ico" rel="icon" sizes="any"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="#da3910" name="theme-color"/>
+<link href="assets/styles.css" rel="stylesheet"/>
+<link href="assets/interactive/drought-map.css" rel="stylesheet"/>
+<script src="assets/vendor/papaparse.min.js"></script>
+<script src="assets/vendor/alasql.min.js"></script>
+<link href="assets/ai/idm-ai.css" rel="stylesheet"/>
+<script src="assets/i18n/i18n.js"></script>
+</head>
+<body>
+<a class="skip-link" data-i18n="common_header.skip_to_content" href="#main">Skip to content</a>
+<header class="usdm-header"><div class="usdm-header-inner"><h1 class="usdm-title"><a data-i18n="common_header.india_drought_monitor" href="index.html">India Drought Monitor</a></h1></div></header>
+<nav aria-label="Primary" class="usdm-nav" data-i18n-attr="aria-label:conditions.primary">
+<div class="usdm-nav-inner">
+<a data-i18n="common_nav.current" href="index.html">Current</a>
+<a data-i18n="common_nav.maps" href="maps.html">Maps</a>
+<a data-i18n="common_nav.data" href="data.html">Data</a>
+<a data-i18n="common_nav.summary" href="summary.html">Summary</a>
+<a class="active" data-i18n="common_nav.forecast" href="forecast.html">Forecast</a>
+<a data-i18n="common_nav.hydrological_outlook" href="hydro.html">Hydrological Outlook</a>
+<a data-i18n="common_nav.about" href="about.html">About</a>
+<a data-i18n="common_nav.contact" href="contact.html">Contact</a>
+<a data-i18n="common_nav.disclaimer" href="disclaimer.html">Disclaimer</a>
+<a data-i18n="common_nav.publications" href="publications.html">Publications</a>
+</div>
+</nav>
+<main class="usdm-main" id="main">
+<div class="usdm-breadcrumbs"><a data-i18n="forecast.home" href="index.html">Home</a> <span class="sep">/</span> <span data-i18n="forecast.forecast">Forecast</span></div>
+<h1 class="page-title" data-i18n="forecast.forecast">Forecast</h1>
+<p data-i18n="forecast.intro" class="page-lead page-lead--full">Short-range outlooks for drought and the key hydrometeorological variables. Pick a variable and lead time; maps are rendered live from the forecast grids on the same interactive interface used across the portal.</p>
+<p class="idm-validity" id="validity"></p>
+<p style="margin:4px 0 16px;font-size:14.5px;">
+<a data-i18n="forecast.view_outlook_summary" href="forecast-summary.html" style="color:var(--usdm-red,#da3910);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(218,57,16,.4);padding-bottom:1px;">Read the regional forecast outlook and download the report (PDF)</a>
+</p>
+<div class="idm-toolbar">
+<div class="idm-tool-group">
+<span class="idm-tool-label" data-i18n="forecast.variable">Variable</span>
+<div class="idm-vartabs" id="var-tabs" role="tablist">
+<button class="active" data-i18n="forecast.drought" data-var="drought" type="button">Drought</button>
+<button data-i18n="forecast.rainfall" data-var="rainfall" type="button">Rainfall</button>
+<button data-i18n="forecast.runoff" data-var="runoff" type="button">Runoff</button>
+<button data-i18n="forecast.soil_moisture" data-var="soil" type="button">Soil Moisture</button>
+</div>
+</div>
+<div class="idm-tool-group">
+<span class="idm-tool-label" data-i18n="forecast.lead_time">Lead time</span>
+<select aria-label="Forecast lead time" data-i18n-attr="aria-label:forecast.forecast_lead_time" id="lead-select">
+<option value="7">7-day</option>
+<option value="15">15-day</option>
+<option value="30">30-day</option>
+</select>
+</div>
+<div class="idm-tool-group">
+<span class="idm-tool-label" data-i18n="forecast.jump_to_state">State</span>
+<select id="state-select"><option data-i18n="forecast.select_a_state" value="">— Select a state —</option></select>
+</div>
+<button class="idm-btn ghost" data-i18n="forecast.reset_view" id="reset-view" type="button"><span aria-hidden="true">↻</span> Reset view</button>
+<button aria-pressed="false" class="idm-btn ghost" data-i18n="forecast.rectangle_zoom_off" id="zoom-mode" type="button"><span aria-hidden="true">☷</span> Rectangle zoom: OFF</button>
+<label class="idm-check"><input id="grayscale-toggle" type="checkbox"/> <span data-i18n="forecast.greyscale">Greyscale</span></label>
+<button class="idm-btn ghost" data-i18n="forecast.download_png" id="download-png" type="button"><span aria-hidden="true">⬇</span> Download PNG</button>
+<label class="idm-interp" data-i18n-attr="title:common_map.smoothness_title" title="Higher = smoother interpolation between grid cells"><span data-i18n="common_map.smoothness">Smoothness</span> <input aria-label="Map smoothness" data-i18n-attr="aria-label:common_map.smoothness_aria" id="interp-slider" max="6" min="1" step="1" type="range" value="3"/><span class="idm-interp-val" id="interp-value">3</span></label>
+</div>
+<div class="idm-viewer-grid">
+<div class="idm-map-panel">
+<div id="idm-map-loading"><div class="idm-spinner"></div><div data-i18n="forecast.loading_data">Loading data…</div></div>
+<div class="idm-canvas-stage">
+<canvas height="840" id="C_vector" width="840"></canvas>
+<canvas height="840" id="C_raster" width="840"></canvas>
+</div>
+</div>
+<aside class="idm-rail">
+<div class="idm-card idm-state-card">
+<h3 data-i18n="forecast.state">State</h3>
+<div class="idm-state-name" id="ro-state-big">—</div>
+</div>
+<div class="idm-card">
+<h3 data-i18n="forecast.cursor_readout">Cursor Readout</h3>
+<div class="idm-readout-place" id="ro-place">—</div>
+<div class="idm-readout-row"><span class="k" data-i18n="forecast.latitude">Latitude</span><span class="v" id="ro-lat">—</span></div>
+<div class="idm-readout-row"><span class="k" data-i18n="forecast.longitude">Longitude</span><span class="v" id="ro-lng">—</span></div>
+<div class="idm-readout-row"><span class="k" data-i18n="forecast.value">Value</span><span class="v" id="ro-val">—</span></div>
+<div class="idm-readout-row"><span class="k" data-i18n="forecast.state">State</span><span class="v" id="ro-state">—</span></div>
+<div class="idm-readout-row"><span class="k" data-i18n="forecast.class">Class</span><span class="v" id="ro-cls">—</span></div>
+</div>
+<div class="idm-card">
+<h3 data-i18n="forecast.legend">Legend</h3>
+<div class="idm-legend-list" id="legend-host"></div>
+</div>
+<div class="idm-card">
+<h3 data-i18n="forecast.about_the_forecast">About the Forecast</h3>
+<p data-i18n="forecast.about_text" style="font-size:13.5px;color:#3a3431;line-height:1.55;margin:0;">Drought is the forecast Combined Drought Index. Rainfall, runoff and soil moisture show the predicted magnitude (mm, mm and v/v) over the selected lead time. Forecasts are driven by the IMD Extended Range Forecast System.</p>
+</div>
+</aside>
+</div>
+</main>
+<footer class="usdm-footer">
+<div class="usdm-footer-inner">
+<div class="footer-brand">
+<p class="partner-blurb" data-i18n="common_footer.the_india_drought_monitor_is">
+        The India Drought Monitor draws on hydro-meteorological data from the
+        India Meteorological Department and the Central Water Commission, satellite products
+        from ISRO/NRSC, and global datasets from NASA.
+      </p>
+</div>
+<div class="contact-block">
+<div>
+<h3 data-i18n="common_footer.contact_us">Contact Us</h3>
+<p data-i18n="common_footer.portal_inquiries">For portal inquiries, feedback, or data requests, please visit the contact page.</p>
+<p><a data-i18n="common_footer.contact_us" href="contact.html">Get in touch →</a></p>
+</div>
+<div>
+<h3 data-i18n="common_footer.maps">Maps</h3>
+<ul>
+<li><a data-i18n="common_footer.current_map" href="index.html">Current Map</a></li>
+<li><a data-i18n="common_footer.compare_two_weeks" href="compare.html">Compare Two Weeks</a></li>
+<li><a data-i18n="common_footer.comparison_slider" href="slider.html">Comparison Slider</a></li>
+<li><a data-i18n="common_footer.animations" href="animations.html">Animations</a></li>
+<li><a data-i18n="common_footer.map_archive" href="archive.html">Map Archive</a></li>
+<li><a data-i18n="common_footer.hydromet_conditions" href="conditions.html">Hydrometeorological Conditions</a></li>
+</ul>
+</div>
+<div>
+<h3 data-i18n="common_footer.hydrological_outlook">Hydrological Outlook</h3>
+<ul>
+<li><a data-i18n="common_footer.dashboards" href="hydro.html">Dashboards</a></li>
+<li><a data-i18n="common_footer.individual_maps" href="hydro-maps.html">Individual Maps</a></li>
+<li><a data-i18n="common_footer.pdf_reports" href="hydro-reports.html">PDF Reports</a></li>
+</ul>
+</div>
+<div>
+<h3 data-i18n="common_footer.resources">Resources</h3>
+<ul>
+<li><a data-i18n="common_footer.data" href="data.html">Data</a></li>
+<li><a data-i18n="common_footer.national_summary" href="summary.html">National Summary</a></li>
+<li><a data-i18n="common_footer.forecast" href="forecast.html">Forecast</a></li>
+<li><a data-i18n="common_footer.forecast_outlook" href="forecast-summary.html">Forecast Outlook (PDF)</a></li>
+<li><a data-i18n="common_footer.what_is_the_idm" href="about.html">What is the IDM?</a></li>
+<li><a data-i18n="common_footer.contact_us" href="contact.html">Contact Us</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-disclaimer"><span data-i18n="common_footer.disclaimer_short">The India Drought Monitor’s forecasts and indices are based on continuously evolving science and are provided “as is”, without warranties of any kind. Use of the content is entirely at your own risk.</span> <a data-i18n="common_footer.read_full_disclaimer" href="disclaimer.html">Read the full disclaimer →</a></div>
+<div class="footer-copy" data-i18n="common_footer.2026_india_drought_monitor">
+        © 2026 India Drought Monitor · For research and demonstration purposes
+      </div>
+</div>
+</footer>
+<script src="assets/interactive/drought-map.colormaps.js"></script>
+<script src="assets/interactive/drought-map.engine.js"></script>
+<script src="assets/interactive/drought-map.app.js"></script>
+<script>
+    window.addEventListener("DOMContentLoaded", function () {
+      var VAR = {
+        drought:  { prefix: "fcdi" },
+        rainfall: { prefix: "pmag" },
+        runoff:   { prefix: "rmag" },
+        soil:     { prefix: "smmag" }
+      };
+      var current = "drought";
+      var leadSel = document.getElementById("lead-select");
+      var grayChk = document.getElementById("grayscale-toggle");
+      var INIT = null;  // forecast initialization date; loaded from data/forecast_summaries/index.json below
+      var DOPTS = { year: "numeric", month: "short", day: "numeric" };
+
+      function productKey() { return VAR[current].prefix + leadSel.value; }
+      function refreshValidity() {
+        if (!INIT) { document.getElementById("validity").textContent = ""; return; }
+        var lead = parseInt(leadSel.value, 10);
+        var v = new Date(INIT.getTime() + lead * 86400000);
+        document.getElementById("validity").textContent =
+          "Initialized " + INIT.toLocaleDateString("en-US", DOPTS) +
+          " \u00b7 valid through " + v.toLocaleDateString("en-US", DOPTS) + " (" + lead + "-day forecast)";
+      }
+      function refreshLegend() {
+        var cmap = window.IDM_COLORMAPS.forProduct(productKey());
+        IDM.renderLegend("legend-host", cmap);
+        if (grayChk && grayChk.checked) IDM.greyscaleLegend(true);
+      }
+      // Load the real initialization date from the forecast index (newest
+      // entry) and refresh the validity label; falls back silently if absent.
+      (function () {
+        if (!window.fetch) return;
+        fetch("data/forecast_summaries/index.json").then(function (r) { return r.json(); }).then(function (j) {
+          var list = (j && j.forecasts) || [];
+          if (!list.length) return;
+          list.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+          var d = new Date(list[0].date + "T00:00:00");
+          if (!isNaN(d)) { INIT = d; refreshValidity(); }
+        }).catch(function () {});
+      })();
+
+      refreshValidity();
+
+      IDM.mountMap({
+        raster: "C_raster", vector: "C_vector", product: productKey(),
+        stateSelect: "state-select", resetBtn: "reset-view", zoomModeBtn: "zoom-mode",
+        interpSlider:"interp-slider", interpValue:"interp-value",
+        readout: { place:"ro-place",lat:"ro-lat", lng:"ro-lng", val:"ro-val", state:"ro-state", cls:"ro-cls", stateBig:"ro-state-big" },
+        grayscaleChk: "grayscale-toggle", downloadBtn: "download-png", downloadName: "india-forecast", loader: "#idm-map-loading"
+      }).then(function (map) {
+        refreshLegend();
+        document.querySelectorAll("#var-tabs button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            document.querySelectorAll("#var-tabs button").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            current = btn.getAttribute("data-var");
+            IDM.switchProduct(map, productKey());
+            refreshLegend();
+          });
+        });
+        leadSel.addEventListener("change", function () {
+          IDM.switchProduct(map, productKey());
+          refreshValidity();
+          refreshLegend();
+        });
+      });
+    });
+  </script>
+<script src="assets/ai/idm-ai.js"></script>
+<script src="assets/ai/idm-chatbot.js"></script>
+</body></html>

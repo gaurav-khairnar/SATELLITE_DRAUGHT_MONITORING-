@@ -1,0 +1,131 @@
+{
+  "default": "English",
+  "languages": [
+    {
+      "key": "English",
+      "code": "eng_Latn",
+      "label": "English",
+      "native": "English",
+      "dir": "ltr",
+      "pdf_font": "Carlito",
+      "script": "latin"
+    },
+    {
+      "key": "Assamese",
+      "code": "asm_Beng",
+      "label": "Assamese",
+      "native": "অসমীয়া",
+      "dir": "ltr",
+      "pdf_font": "Noto Sans Bengali",
+      "script": "bengali"
+    },
+    {
+      "key": "Bengali",
+      "code": "ben_Beng",
+      "label": "Bengali",
+      "native": "বাংলা",
+      "dir": "ltr",
+      "pdf_font": "Noto Sans Bengali",
+      "script": "bengali"
+    },
+    {
+      "key": "Gujarati",
+      "code": "guj_Gujr",
+      "label": "Gujarati",
+      "native": "ગુજરાતી",
+      "dir": "ltr",
+      "pdf_font": "Noto Sans Gujarati",
+      "script": "gujarati"
+    },
+    {
+      "key": "Hindi",
+      "code": "hin_Deva",
+      "label": "Hindi",
+      "native": "हिन्दी",
+      "dir": "ltr",
+      "pdf_font": "Tiro Devanagari Hindi",
+      "script": "devanagari"
+    },
+    {
+      "key": "Kannada",
+      "code": "kan_Knda",
+      "label": "Kannada",
+      "native": "ಕನ್ನಡ",
+      "dir": "ltr",
+      "pdf_font": "Noto Sans Kannada",
+      "script": "kannada"
+    },
+    {
+      "key": "Maithili",
+      "code": "mai_Deva",
+      "label": "Maithili",
+      "native": "मैथिली",
+      "dir": "ltr",
+      "pdf_font": "Tiro Devanagari Hindi",
+      "script": "devanagari"
+    },
+    {
+      "key": "Malayalam",
+      "code": "mal_Mlym",
+      "label": "Malayalam",
+      "native": "മലയാളം",
+      "dir": "ltr",
+      "pdf_font": "Noto Sans Malayalam",
+      "script": "malayalam"
+    },
+    {
+      "key": "Marathi",
+      "code": "mar_Deva",
+      "label": "Marathi",
+      "native": "मराठी",
+      "dir": "ltr",
+      "pdf_font": "Tiro Devanagari Hindi",
+      "script": "devanagari"
+    },
+    {
+      "key": "Nepali",
+      "code": "npi_Deva",
+      "label": "Nepali",
+      "native": "नेपाली",
+      "dir": "ltr",
+      "pdf_font": "Tiro Devanagari Hindi",
+      "script": "devanagari"
+    },
+    {
+      "key": "Punjabi",
+      "code": "pan_Guru",
+      "label": "Punjabi",
+      "native": "ਪੰਜਾਬੀ",
+      "dir": "ltr",
+      "pdf_font": "Noto Sans Gurmukhi",
+      "script": "gurmukhi"
+    },
+    {
+      "key": "Sanskrit",
+      "code": "san_Deva",
+      "label": "Sanskrit",
+      "native": "संस्कृतम्",
+      "dir": "ltr",
+      "pdf_font": "Tiro Devanagari Hindi",
+      "script": "devanagari"
+    },
+    {
+      "key": "Tamil",
+      "code": "tam_Taml",
+      "label": "Tamil",
+      "native": "தமிழ்",
+      "dir": "ltr",
+      "pdf_font": "Noto Sans Tamil",
+      "script": "tamil"
+    },
+    {
+      "key": "Telugu",
+      "code": "tel_Telu",
+      "label": "Telugu",
+      "native": "తెలుగు",
+      "dir": "ltr",
+      "pdf_font": "Noto Sans Telugu",
+      "script": "telugu"
+    }
+  ]
+}

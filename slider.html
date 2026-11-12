@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-i18n="slider.comparison_slider_india_drou">Comparison Slider | India Drought Monitor</title>
+<meta name="description" content="Slide between two weeks of India&#x27;s drought maps to see week-to-week change in the Combined Drought Index."/>
+<link rel="canonical" href="https://indiadroughtmonitor.in/slider.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="India Drought Monitor"/>
+<meta property="og:title" content="Comparison Slider | India Drought Monitor"/>
+<meta property="og:description" content="Slide between two weeks of India&#x27;s drought maps to see week-to-week change in the Combined Drought Index."/>
+<meta property="og:url" content="https://indiadroughtmonitor.in/slider.html"/>
+<meta property="og:image" content="https://indiadroughtmonitor.in/assets/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Comparison Slider | India Drought Monitor"/>
+<meta name="twitter:description" content="Slide between two weeks of India&#x27;s drought maps to see week-to-week change in the Combined Drought Index."/>
+<meta name="twitter:image" content="https://indiadroughtmonitor.in/assets/og-image.png"/>
+<link href="favicon.ico" rel="icon" sizes="any"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="#da3910" name="theme-color"/>
+<link href="assets/styles.css" rel="stylesheet"/>
+<link href="assets/interactive/drought-map.css" rel="stylesheet"/>
+<script src="assets/vendor/papaparse.min.js"></script>
+<script src="assets/vendor/alasql.min.js"></script>
+<link href="assets/ai/idm-ai.css" rel="stylesheet"/>
+<script src="assets/i18n/i18n.js"></script>
+</head>
+<body>
+<a class="skip-link" data-i18n="common_header.skip_to_content" href="#main">Skip to content</a>
+<header class="usdm-header"><div class="usdm-header-inner"><h1 class="usdm-title"><a data-i18n="common_header.india_drought_monitor" href="index.html">India Drought Monitor</a></h1></div></header>
+<nav aria-label="Primary" class="usdm-nav" data-i18n-attr="aria-label:slider.primary">
+<div class="usdm-nav-inner">
+<a data-i18n="common_nav.current" href="index.html">Current</a>
+<a class="active" data-i18n="common_nav.maps" href="maps.html">Maps</a>
+<a data-i18n="common_nav.data" href="data.html">Data</a>
+<a data-i18n="common_nav.summary" href="summary.html">Summary</a>
+<a data-i18n="common_nav.forecast" href="forecast.html">Forecast</a>
+<a data-i18n="common_nav.hydrological_outlook" href="hydro.html">Hydrological Outlook</a>
+<a data-i18n="common_nav.about" href="about.html">About</a>
+<a data-i18n="common_nav.contact" href="contact.html">Contact</a>
+<a data-i18n="common_nav.disclaimer" href="disclaimer.html">Disclaimer</a>
+<a data-i18n="common_nav.publications" href="publications.html">Publications</a>
+</div>
+</nav>
+<main class="usdm-main" id="main">
+<div class="usdm-breadcrumbs"><a data-i18n="slider.home" href="index.html">Home</a> <span class="sep">/</span> <a data-i18n="slider.maps" href="maps.html">Maps</a> <span class="sep">/</span> <span data-i18n="slider.comparison_slider">Comparison Slider</span></div>
+<h1 class="page-title" data-i18n="slider.comparison_slider">Comparison Slider</h1>
+<p data-i18n="slider.drag_the_handle_to_wipe_betw" class="page-lead page-lead--full">Drag the handle to compare drought conditions between any two weeks.</p>
+<div class="idm-toolbar">
+<div class="idm-tool-group"><span class="idm-tool-label" data-i18n="slider.older_left">Older (left)</span><select aria-label="Older week" data-i18n-attr="aria-label:slider.older_week" id="date-old"></select></div>
+<div class="idm-tool-group"><span class="idm-tool-label" data-i18n="slider.newer_right">Newer (right)</span><select aria-label="Newer week" data-i18n-attr="aria-label:slider.newer_week" id="date-new"></select></div>
+</div>
+<div class="idm-slider-stage" id="slider-stage">
+<div id="slider-loading"><div class="idm-spinner"></div><div data-i18n="slider.loading_data">Loading data…</div></div>
+<!-- base (newer) -->
+<div class="idm-slider-layer">
+<canvas height="700" id="N_raster" width="700"></canvas>
+<canvas height="700" id="N_vector" style="display:none" width="700"></canvas>
+</div>
+<!-- clipped (older) on top -->
+<div class="idm-slider-clip" id="slider-clip">
+<canvas height="700" id="O_raster" width="700"></canvas>
+<canvas height="700" id="O_vector" style="display:none" width="700"></canvas>
+</div>
+<div class="idm-slider-handle" id="slider-handle"></div>
+<div class="idm-slider-tag left" data-i18n="slider.older" id="tag-old">older</div>
+<div class="idm-slider-tag right" data-i18n="slider.newer" id="tag-new">newer</div>
+</div>
+<div class="idm-legend-inline">
+<span class="idm-legend-item"><span class="idm-legend-swatch sw-none"></span><span data-i18n="slider.no_drought">No Drought</span></span>
+<span class="idm-legend-item"><span class="idm-legend-swatch sw-d0"></span><span data-i18n="slider.d0">D0 – Abnormally Dry</span></span>
+<span class="idm-legend-item"><span class="idm-legend-swatch sw-d1"></span><span data-i18n="slider.d1">D1 – Moderate Drought</span></span>
+<span class="idm-legend-item"><span class="idm-legend-swatch sw-d2"></span><span data-i18n="slider.d2">D2 – Severe Drought</span></span>
+<span class="idm-legend-item"><span class="idm-legend-swatch sw-d3"></span><span data-i18n="slider.d3">D3 – Extreme Drought</span></span>
+<span class="idm-legend-item"><span class="idm-legend-swatch sw-d4"></span><span data-i18n="slider.d4">D4 – Exceptional Drought</span></span>
+</div>
+</main>
+<footer class="usdm-footer">
+<div class="usdm-footer-inner">
+<div class="footer-brand">
+<p class="partner-blurb" data-i18n="common_footer.the_india_drought_monitor_is">
+        The India Drought Monitor draws on hydro-meteorological data from the
+        India Meteorological Department and the Central Water Commission, satellite products
+        from ISRO/NRSC, and global datasets from NASA.
+      </p>
+</div>
+<div class="contact-block">
+<div>
+<h3 data-i18n="common_footer.contact_us">Contact Us</h3>
+<p data-i18n="common_footer.portal_inquiries">For portal inquiries, feedback, or data requests, please visit the contact page.</p>
+<p><a data-i18n="common_footer.contact_us" href="contact.html">Get in touch →</a></p>
+</div>
+<div>
+<h3 data-i18n="common_footer.maps">Maps</h3>
+<ul>
+<li><a data-i18n="common_footer.current_map" href="index.html">Current Map</a></li>
+<li><a data-i18n="common_footer.compare_two_weeks" href="compare.html">Compare Two Weeks</a></li>
+<li><a data-i18n="common_footer.comparison_slider" href="slider.html">Comparison Slider</a></li>
+<li><a data-i18n="common_footer.animations" href="animations.html">Animations</a></li>
+<li><a data-i18n="common_footer.map_archive" href="archive.html">Map Archive</a></li>
+<li><a data-i18n="common_footer.hydromet_conditions" href="conditions.html">Hydrometeorological Conditions</a></li>
+</ul>
+</div>
+<div>
+<h3 data-i18n="common_footer.hydrological_outlook">Hydrological Outlook</h3>
+<ul>
+<li><a data-i18n="common_footer.dashboards" href="hydro.html">Dashboards</a></li>
+<li><a data-i18n="common_footer.individual_maps" href="hydro-maps.html">Individual Maps</a></li>
+<li><a data-i18n="common_footer.pdf_reports" href="hydro-reports.html">PDF Reports</a></li>
+</ul>
+</div>
+<div>
+<h3 data-i18n="common_footer.resources">Resources</h3>
+<ul>
+<li><a data-i18n="common_footer.data" href="data.html">Data</a></li>
+<li><a data-i18n="common_footer.national_summary" href="summary.html">National Summary</a></li>
+<li><a data-i18n="common_footer.forecast" href="forecast.html">Forecast</a></li>
+<li><a data-i18n="common_footer.forecast_outlook" href="forecast-summary.html">Forecast Outlook (PDF)</a></li>
+<li><a data-i18n="common_footer.what_is_the_idm" href="about.html">What is the IDM?</a></li>
+<li><a data-i18n="common_footer.contact_us" href="contact.html">Contact Us</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-disclaimer"><span data-i18n="common_footer.disclaimer_short">The India Drought Monitor’s forecasts and indices are based on continuously evolving science and are provided “as is”, without warranties of any kind. Use of the content is entirely at your own risk.</span> <a data-i18n="common_footer.read_full_disclaimer" href="disclaimer.html">Read the full disclaimer →</a></div>
+<div class="footer-copy" data-i18n="common_footer.2026_india_drought_monitor">
+        © 2026 India Drought Monitor · For research and demonstration purposes
+      </div>
+</div>
+</footer>
+<script src="assets/interactive/drought-map.colormaps.js"></script>
+<script src="assets/interactive/drought-map.engine.js"></script>
+<script src="assets/interactive/cdi-manifest.js"></script>
+<script src="assets/interactive/drought-map.app.js"></script>
+<script>
+    window.addEventListener("DOMContentLoaded", function () {
+      // Newest available week (right/new) and ~1 year earlier (left/old), from
+      // the CDI manifest, so defaults and captions never go stale.
+      var L = IDM.buildDateList();
+      var newestIso = L.length ? L[L.length - 1].iso : null;
+      var priorIso  = L.length ? L[Math.max(0, L.length - 1 - 52)].iso : null;
+      IDM.fillDateSelect(document.getElementById("date-old"), priorIso);
+      IDM.fillDateSelect(document.getElementById("date-new"), newestIso);
+      document.getElementById("tag-old").textContent = priorIso || "";
+      document.getElementById("tag-new").textContent = newestIso || "";
+
+      (async function () {
+        // Non-interactive renderers (display only). size 700 to match canvas.
+        var older = IDM.buildMap(document.getElementById("O_raster"), document.getElementById("O_vector"), "cdi", { interactive:false, size:700 });
+        var newer = IDM.buildMap(document.getElementById("N_raster"), document.getElementById("N_vector"), "cdi", { interactive:false, size:700 });
+        await newer.init(); newer.renderStaticMap();   // newer shows current by default
+        await older.init();
+        await older.loadCDIDataForDate((priorIso || "").replace(/-/g, "")); older.renderStaticMap();
+        document.getElementById("slider-loading").classList.add("idm-hidden");
+
+        document.getElementById("date-old").addEventListener("change", function(e){
+          document.getElementById("tag-old").textContent = e.target.value;
+          older.loadCDIDataForDate(e.target.value.replace(/-/g,"")).then(function(k){ if(k) older.renderStaticMap(); });
+        });
+        document.getElementById("date-new").addEventListener("change", function(e){
+          document.getElementById("tag-new").textContent = e.target.value;
+          newer.loadCDIDataForDate(e.target.value.replace(/-/g,"")).then(function(k){ if(k) newer.renderStaticMap(); });
+        });
+
+        // wipe handle
+        var stage=document.getElementById("slider-stage"), clip=document.getElementById("slider-clip"), handle=document.getElementById("slider-handle");
+        var dragging=false;
+        function setPct(p){ p=Math.max(2,Math.min(98,p)); stage.style.setProperty("--wipe", p+"%"); }
+        function fromX(clientX){ var r=stage.getBoundingClientRect(); setPct((clientX-r.left)/r.width*100); }
+        handle.addEventListener("mousedown", function(){ dragging=true; });
+        window.addEventListener("mouseup", function(){ dragging=false; });
+        window.addEventListener("mousemove", function(e){ if(dragging) fromX(e.clientX); });
+        stage.addEventListener("click", function(e){ fromX(e.clientX); });
+        handle.addEventListener("touchstart", function(){ dragging=true; }, {passive:true});
+        window.addEventListener("touchend", function(){ dragging=false; });
+        window.addEventListener("touchmove", function(e){ if(dragging&&e.touches[0]) fromX(e.touches[0].clientX); }, {passive:true});
+        setPct(50);
+      })();
+    });
+  </script>
+<script src="assets/ai/idm-ai.js"></script>
+<script src="assets/ai/idm-chatbot.js"></script>
+</body></html>

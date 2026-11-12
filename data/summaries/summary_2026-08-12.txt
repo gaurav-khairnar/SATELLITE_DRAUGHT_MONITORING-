@@ -1,0 +1,14 @@
+# India Drought Monitor — National Summary for week ending 2026-08-12
+
+The national drought situation this week shows a significant proportion of the country experiencing drought conditions. The cumulative area classified as Normal was 64.3%, while the combined area in drought classes D0+ through D4 was 35.7% plus 18.2% plus 6.3% plus 1.3% plus 0.0%, totaling 61.3% of the nation. The total drought area, specifically D0+ conditions, reached 35.7% this week, representing an expansion of 1.4 percentage points compared to the previous week's 34.3%.
+
+The states most affected by drought conditions were Goa with 91.1%, Sikkim with 86.9%, and Arunachal Pradesh with 82.3%. Other states showing significant drought impact included Bihar at 71.0%, Andhra Pradesh at 70.1%, and Uttar Pradesh at 66.2%. Conversely, Gujarat, Nagaland, Odisha, and Rajasthan were among the least affected states, with percentages of 3.9%, 5.6%, 7.6%, and 11.0% respectively.
+
+Regional conditions this week:
+- North: Widespread drought. About 41% of the area is in drought (D0–D4). A notable share is in severe-or-worse categories (D2–D4).
+- Northwest: Mostly normal, with localised dryness. About 14% of the area is in drought (D0–D4).
+- Northeast: Widespread drought. About 59% of the area is in drought (D0–D4). A notable share is in severe-or-worse categories (D2–D4).
+- East: Moderate, scattered drought. About 35% of the area is in drought (D0–D4). A notable share is in severe-or-worse categories (D2–D4).
+- Central: Moderate, scattered drought. About 33% of the area is in drought (D0–D4). Pockets of severe-or-worse conditions are present.
+- West: Widespread drought. About 45% of the area is in drought (D0–D4). A notable share is in severe-or-worse categories (D2–D4).
+- South: Moderate, scattered drought. About 39% of the area is in drought (D0–D4). Pockets of severe-or-worse conditions are present.

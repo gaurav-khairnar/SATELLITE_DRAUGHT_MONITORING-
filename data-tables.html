@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-i18n="data_tables.data_tables_india_drought_mo">Data Tables | India Drought Monitor</title>
+<meta name="description" content="Per-state drought percentages for India, computed live in your browser for any selected week of the Combined Drought Index."/>
+<link rel="canonical" href="https://indiadroughtmonitor.in/data-tables.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="India Drought Monitor"/>
+<meta property="og:title" content="Data Tables | India Drought Monitor"/>
+<meta property="og:description" content="Per-state drought percentages for India, computed live in your browser for any selected week of the Combined Drought Index."/>
+<meta property="og:url" content="https://indiadroughtmonitor.in/data-tables.html"/>
+<meta property="og:image" content="https://indiadroughtmonitor.in/assets/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Data Tables | India Drought Monitor"/>
+<meta name="twitter:description" content="Per-state drought percentages for India, computed live in your browser for any selected week of the Combined Drought Index."/>
+<meta name="twitter:image" content="https://indiadroughtmonitor.in/assets/og-image.png"/>
+<link href="favicon.ico" rel="icon" sizes="any"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="#da3910" name="theme-color"/>
+<link href="assets/styles.css" rel="stylesheet"/>
+<link href="assets/interactive/drought-map.css" rel="stylesheet"/>
+<script src="assets/vendor/papaparse.min.js"></script>
+<script src="assets/vendor/alasql.min.js"></script>
+<link href="assets/ai/idm-ai.css" rel="stylesheet"/>
+<script src="assets/i18n/i18n.js"></script>
+</head>
+<body>
+<a class="skip-link" data-i18n="common_header.skip_to_content" href="#main">Skip to content</a>
+<header class="usdm-header"><div class="usdm-header-inner"><h1 class="usdm-title"><a data-i18n="common_header.india_drought_monitor" href="index.html">India Drought Monitor</a></h1></div></header>
+<nav aria-label="Primary" class="usdm-nav" data-i18n-attr="aria-label:data_tables.primary">
+<div class="usdm-nav-inner">
+<a data-i18n="common_nav.current" href="index.html">Current</a>
+<a data-i18n="common_nav.maps" href="maps.html">Maps</a>
+<a class="active" data-i18n="common_nav.data" href="data.html">Data</a>
+<a data-i18n="common_nav.summary" href="summary.html">Summary</a>
+<a data-i18n="common_nav.forecast" href="forecast.html">Forecast</a>
+<a data-i18n="common_nav.hydrological_outlook" href="hydro.html">Hydrological Outlook</a>
+<a data-i18n="common_nav.about" href="about.html">About</a>
+<a data-i18n="common_nav.contact" href="contact.html">Contact</a>
+<a data-i18n="common_nav.disclaimer" href="disclaimer.html">Disclaimer</a>
+<a data-i18n="common_nav.publications" href="publications.html">Publications</a>
+</div>
+</nav>
+<main class="usdm-main" id="main">
+<div class="usdm-breadcrumbs"><a data-i18n="data_tables.home" href="index.html">Home</a> <span class="sep">/</span> <a data-i18n="data_tables.data" href="data.html">Data</a> <span class="sep">/</span> <span data-i18n="data_tables.data_tables">Data Tables</span></div>
+<h1 class="page-title" data-i18n="data_tables.data_tables">Data Tables</h1>
+<p data-i18n="data_tables.percent_of_area_in_each_drou" class="page-lead">
+      Percent of area in each drought class, by state and union territory, for the selected week.
+      These values are computed live in your browser from the Combined Drought Index grid and the
+      state boundary grid.
+    </p>
+<div class="idm-toolbar">
+<div class="idm-tool-group"><span class="idm-tool-label" data-i18n="data_tables.week">Week</span><select aria-label="Choose week" data-i18n-attr="aria-label:data_tables.choose_week" id="date-select"></select></div>
+<div class="idm-tool-group"><span class="idm-tool-label" data-i18n="data_tables.sort">Sort</span>
+<select id="sort-select">
+<option data-i18n="data_tables.alphabetical" value="name">Alphabetical</option>
+<option data-i18n="data_tables.by_d4_worst" value="d4">By D4 (worst)</option>
+<option data-i18n="data_tables.by_d3_combined" value="d3">By D3+ combined</option>
+</select>
+</div>
+</div>
+<div class="muted" data-i18n="data_tables.computing_from_the_grids" id="tbl-loading" style="padding:20px;">Computing from the grids…</div>
+<table class="usdm-table" id="state-table" style="display:none;">
+<thead><tr>
+<th data-i18n="data_tables.state_ut">State / UT</th>
+<th class="num" data-i18n="data_tables.none">None</th>
+<th class="num"><span class="swatch-cell" style="background:#aaffaa;"></span><span data-i18n="data_tables.d0">D0</span></th>
+<th class="num"><span class="swatch-cell" style="background:#FFFF00;"></span><span data-i18n="data_tables.d1">D1</span></th>
+<th class="num"><span class="swatch-cell" style="background:#FFAA00;"></span><span data-i18n="data_tables.d2">D2</span></th>
+<th class="num"><span class="swatch-cell" style="background:#E60000;"></span><span data-i18n="data_tables.d3">D3</span></th>
+<th class="num"><span class="swatch-cell" style="background:#730000;"></span><span data-i18n="data_tables.d4">D4</span></th>
+</tr></thead>
+<tbody id="tbl-body"></tbody>
+</table>
+<p class="muted" data-i18n="data_tables.percentages_are_by_grid_cell" style="font-size:13px;">Percentages are by grid-cell count within each state, using the 0.0625° state mask; the underlying Combined Drought Index grid is 0.25°.</p>
+</main>
+<footer class="usdm-footer">
+<div class="usdm-footer-inner">
+<div class="footer-brand">
+<p class="partner-blurb" data-i18n="common_footer.the_india_drought_monitor_is">
+        The India Drought Monitor draws on hydro-meteorological data from the
+        India Meteorological Department and the Central Water Commission, satellite products
+        from ISRO/NRSC, and global datasets from NASA.
+      </p>
+</div>
+<div class="contact-block">
+<div>
+<h3 data-i18n="common_footer.contact_us">Contact Us</h3>
+<p data-i18n="common_footer.portal_inquiries">For portal inquiries, feedback, or data requests, please visit the contact page.</p>
+<p><a data-i18n="common_footer.contact_us" href="contact.html">Get in touch →</a></p>
+</div>
+<div>
+<h3 data-i18n="common_footer.maps">Maps</h3>
+<ul>
+<li><a data-i18n="common_footer.current_map" href="index.html">Current Map</a></li>
+<li><a data-i18n="common_footer.compare_two_weeks" href="compare.html">Compare Two Weeks</a></li>
+<li><a data-i18n="common_footer.comparison_slider" href="slider.html">Comparison Slider</a></li>
+<li><a data-i18n="common_footer.animations" href="animations.html">Animations</a></li>
+<li><a data-i18n="common_footer.map_archive" href="archive.html">Map Archive</a></li>
+<li><a data-i18n="common_footer.hydromet_conditions" href="conditions.html">Hydrometeorological Conditions</a></li>
+</ul>
+</div>
+<div>
+<h3 data-i18n="common_footer.hydrological_outlook">Hydrological Outlook</h3>
+<ul>
+<li><a data-i18n="common_footer.dashboards" href="hydro.html">Dashboards</a></li>
+<li><a data-i18n="common_footer.individual_maps" href="hydro-maps.html">Individual Maps</a></li>
+<li><a data-i18n="common_footer.pdf_reports" href="hydro-reports.html">PDF Reports</a></li>
+</ul>
+</div>
+<div>
+<h3 data-i18n="common_footer.resources">Resources</h3>
+<ul>
+<li><a data-i18n="common_footer.data" href="data.html">Data</a></li>
+<li><a data-i18n="common_footer.national_summary" href="summary.html">National Summary</a></li>
+<li><a data-i18n="common_footer.forecast" href="forecast.html">Forecast</a></li>
+<li><a data-i18n="common_footer.forecast_outlook" href="forecast-summary.html">Forecast Outlook (PDF)</a></li>
+<li><a data-i18n="common_footer.what_is_the_idm" href="about.html">What is the IDM?</a></li>
+<li><a data-i18n="common_footer.contact_us" href="contact.html">Contact Us</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-disclaimer"><span data-i18n="common_footer.disclaimer_short">The India Drought Monitor’s forecasts and indices are based on continuously evolving science and are provided “as is”, without warranties of any kind. Use of the content is entirely at your own risk.</span> <a data-i18n="common_footer.read_full_disclaimer" href="disclaimer.html">Read the full disclaimer →</a></div>
+<div class="footer-copy" data-i18n="common_footer.2026_india_drought_monitor">
+        © 2026 India Drought Monitor · For research and demonstration purposes
+      </div>
+</div>
+</footer>
+<script src="assets/interactive/drought-map.colormaps.js"></script>
+<script src="assets/interactive/drought-map.engine.js"></script>
+<script src="assets/interactive/cdi-manifest.js"></script>
+<script src="assets/interactive/drought-map.app.js"></script>
+<script>
+    var STATE_GRID=null, NAMES=null, currentRows=[];
+
+    // Classify by ABSOLUTE CDI thresholds (same as the map engine + legend),
+    // not a per-week min/max normalisation.
+    function classify(v) {
+      if (v > -0.5) return "None";
+      if (v > -0.8) return "D0";
+      if (v > -1.3) return "D1";
+      if (v > -1.6) return "D2";
+      if (v > -2.0) return "D3";
+      return "D4";
+    }
+
+    async function loadStateGrid() {
+      // state-id per 0.0625 cell, plus names
+      var rows = await alasql.promise("SELECT CAST([lat] AS FLOAT) AS lat, CAST([lng] AS FLOAT) AS lng, CAST([value] AS INT) AS sid FROM csv('./states_with_boundaries.csv', {headers:true, separator:','}) WHERE CAST([value] AS INT) >= 2");
+      var names = await (await fetch("./state_vector_boundaries.json")).json();
+      NAMES={}; names.forEach(function(p){ NAMES[p.state_id]=p.name; });
+      STATE_GRID=rows;
+    }
+
+    async function computeForDate(compact) {
+      var cdi = await alasql.promise("SELECT CAST([0] AS FLOAT) AS lat, CAST([1] AS FLOAT) AS lng, CAST([2] AS FLOAT) AS val FROM csv('./data/Drough_TS/CDI_"+compact+".txt', {headers:false, separator:' '}) WHERE [0] != 'NaN' AND [1] != 'NaN' AND [2] != 'NaN'");
+      if(!cdi.length) return [];
+      // index CDI by rounded lat/lng (0.25 grid centres at x.125)
+      var idx={};
+      cdi.forEach(function(p){ idx[p.lat.toFixed(3)+","+p.lng.toFixed(3)]=p.val; });
+      function nearest(lat,lng){
+        var deltas=[0,0.0625,-0.0625,0.125,-0.125];
+        for(var a=0;a<deltas.length;a++)for(var b=0;b<deltas.length;b++){
+          var k=(lat+deltas[a]).toFixed(3)+","+(lng+deltas[b]).toFixed(3);
+          if(k in idx) return idx[k];
+        }
+        var la=Math.round((lat-0.125)/0.25)*0.25+0.125, lo=Math.round((lng-0.125)/0.25)*0.25+0.125;
+        return idx[la.toFixed(3)+","+lo.toFixed(3)];
+      }
+      var tally={};
+      STATE_GRID.forEach(function(c){
+        var v=nearest(c.lat,c.lng); if(v==null||isNaN(v)) return;
+        var cls=classify(v);
+        if(!tally[c.sid]) tally[c.sid]={None:0,D0:0,D1:0,D2:0,D3:0,D4:0,tot:0};
+        tally[c.sid][cls]++; tally[c.sid].tot++;
+      });
+      var out=[];
+      Object.keys(tally).forEach(function(sid){
+        var t=tally[sid]; if(t.tot<8) return;
+        out.push({
+          name: NAMES[sid]||("State "+sid),
+          None:100*t.None/t.tot, D0:100*t.D0/t.tot, D1:100*t.D1/t.tot,
+          D2:100*t.D2/t.tot, D3:100*t.D3/t.tot, D4:100*t.D4/t.tot
+        });
+      });
+      return out;
+    }
+
+    function render(rows) {
+      var sort=document.getElementById("sort-select").value;
+      rows=rows.slice();
+      if(sort==="name") rows.sort(function(a,b){return a.name.localeCompare(b.name);});
+      else if(sort==="d4") rows.sort(function(a,b){return b.D4-a.D4;});
+      else rows.sort(function(a,b){return (b.D3+b.D4)-(a.D3+a.D4);});
+      var h="";
+      rows.forEach(function(r){
+        h+='<tr><td><strong>'+r.name+'</strong></td>'+
+           ['None','D0','D1','D2','D3','D4'].map(function(k){return '<td class="num">'+r[k].toFixed(2)+'</td>';}).join("")+'</tr>';
+      });
+      document.getElementById("tbl-body").innerHTML=h;
+    }
+
+    async function refresh(compact) {
+      document.getElementById("tbl-loading").style.display="block";
+      document.getElementById("state-table").style.display="none";
+      currentRows = await computeForDate(compact);
+      render(currentRows);
+      document.getElementById("tbl-loading").style.display="none";
+      document.getElementById("state-table").style.display="table";
+    }
+
+    window.addEventListener("DOMContentLoaded", async function () {
+      var dsel = document.getElementById("date-select");
+      IDM.fillDateSelect(dsel);                          // defaults to the newest week
+      await loadStateGrid();
+      await refresh((dsel.value || "").replace(/-/g, ""));
+      dsel.addEventListener("change", function(e){ refresh(e.target.value.replace(/-/g,"")); });
+      document.getElementById("sort-select").addEventListener("change", function(){ render(currentRows); });
+    });
+  </script>
+<script src="assets/ai/idm-ai.js"></script>
+<script src="assets/ai/idm-chatbot.js"></script>
+</body></html>

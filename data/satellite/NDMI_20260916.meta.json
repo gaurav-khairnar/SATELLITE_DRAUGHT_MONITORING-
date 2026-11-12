@@ -1,0 +1,37 @@
+{
+  "$schema": "https://indiadroughtmonitor.in/schemas/satellite-product-v1.json",
+  "schema_version": "1.0.0",
+  "product_name": "Satellite NDMI Drought Product",
+  "indicator": "NDMI",
+  "platform_source": "IDM Satellite Simulator (Offline)",
+  "satellite": "Terra",
+  "sensor": "MODIS",
+  "collection_id": "MODIS/061/MOD09A1",
+  "observation_date": "2026-09-16",
+  "observation_window_days": 8,
+  "processing_timestamp_utc": "2026-09-23T10:50:29.287738+00:00",
+  "spatial_resolution": {
+    "output_grid_deg": 0.25,
+    "approx_output_resolution_km": 27.75,
+    "native_sensor_resolution_m": 500,
+    "crs": "EPSG:4326 (WGS84 Equirectangular)"
+  },
+  "quality_control": {
+    "qa_mask_policy": "strict",
+    "qa_band": "StateQA",
+    "clear_sky_threshold": "SummaryQA == 0",
+    "nodata_retained_as_nan": true
+  },
+  "baseline_period": null,
+  "statistics": {
+    "valid_cells": 4476,
+    "total_cells": 4537,
+    "coverage_pct": 98.66,
+    "mean": 0.1236,
+    "std": 0.0968,
+    "min": -0.1456,
+    "max": 0.6,
+    "classes": null
+  },
+  "limitations_and_disclaimer": "Vegetation indices reflect instantaneous canopy vigour and moisture content. Depressed VCI or NDVI can result from cloud shadow artifacts, pest outbreaks, fallow agricultural rotations, or hydrological deficit. VCI is not a statutory drought declaration. Regional and seasonal ground verification is required."
+}

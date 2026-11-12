@@ -1,0 +1,276 @@
+{
+  "month_label": "August 2026",
+  "generated": "2026-08-31",
+  "parameters": [
+    {
+      "key": "Rainfall",
+      "name": "Rainfall",
+      "folder": "Rainfall",
+      "description": "Monthly rainfall as a percentile of the historical record. Low percentiles (red) indicate drier-than-normal conditions; high percentiles (blue) indicate wetter.",
+      "dashboard": "Rainfall_dashboard.png",
+      "maps": [
+        {
+          "file": "April.png",
+          "label": "April",
+          "role": "other"
+        },
+        {
+          "file": "August (2002).png",
+          "label": "August (2002)",
+          "role": "other"
+        },
+        {
+          "file": "August (2025*).png",
+          "label": "August (2025*)",
+          "role": "other"
+        },
+        {
+          "file": "August (Current).png",
+          "label": "August (Current)",
+          "role": "other"
+        },
+        {
+          "file": "December (1997).png",
+          "label": "December (1997)",
+          "role": "other"
+        },
+        {
+          "file": "July.png",
+          "label": "July",
+          "role": "other"
+        },
+        {
+          "file": "June.png",
+          "label": "June",
+          "role": "other"
+        },
+        {
+          "file": "May.png",
+          "label": "May",
+          "role": "other"
+        },
+        {
+          "file": "September (Forecast).png",
+          "label": "September (Forecast)",
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "key": "Temperature",
+      "name": "Surface Air Temperature",
+      "folder": "Temperature",
+      "description": "Monthly mean surface air temperature as a percentile of the historical record. Low percentiles (blue) are colder than normal; high (red) are warmer.",
+      "dashboard": "Temperature_dashboard.png",
+      "maps": [
+        {
+          "file": "April.png",
+          "label": "April",
+          "role": "other"
+        },
+        {
+          "file": "April (2010).png",
+          "label": "April (2010)",
+          "role": "other"
+        },
+        {
+          "file": "August (2025*).png",
+          "label": "August (2025*)",
+          "role": "other"
+        },
+        {
+          "file": "August (Current).png",
+          "label": "August (Current)",
+          "role": "other"
+        },
+        {
+          "file": "July.png",
+          "label": "July",
+          "role": "other"
+        },
+        {
+          "file": "June.png",
+          "label": "June",
+          "role": "other"
+        },
+        {
+          "file": "May.png",
+          "label": "May",
+          "role": "other"
+        },
+        {
+          "file": "May (2023).png",
+          "label": "May (2023)",
+          "role": "other"
+        },
+        {
+          "file": "September (Forecast).png",
+          "label": "September (Forecast)",
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "key": "Relative_Wetness",
+      "name": "Relative Wetness (Soil Moisture)",
+      "folder": "Relative_Wetness",
+      "description": "Root-zone soil moisture expressed as a percentile of the historical record. Low percentiles (red) indicate drier soils; high (blue) indicate wetter.",
+      "dashboard": "Relative_Wetness_dashboard.png",
+      "maps": [
+        {
+          "file": "April.png",
+          "label": "April",
+          "role": "other"
+        },
+        {
+          "file": "August (2002).png",
+          "label": "August (2002)",
+          "role": "other"
+        },
+        {
+          "file": "August (2025*).png",
+          "label": "August (2025*)",
+          "role": "other"
+        },
+        {
+          "file": "August (Current).png",
+          "label": "August (Current)",
+          "role": "other"
+        },
+        {
+          "file": "February (2022).png",
+          "label": "February (2022)",
+          "role": "other"
+        },
+        {
+          "file": "July.png",
+          "label": "July",
+          "role": "other"
+        },
+        {
+          "file": "June.png",
+          "label": "June",
+          "role": "other"
+        },
+        {
+          "file": "May.png",
+          "label": "May",
+          "role": "other"
+        },
+        {
+          "file": "September (Forecast).png",
+          "label": "September (Forecast)",
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "key": "Total_Runoff",
+      "name": "Total Runoff",
+      "folder": "Total_Runoff",
+      "description": "Monthly total runoff as a percentile of the historical record. Low percentiles (red) indicate below-normal runoff; high (blue) above-normal.",
+      "dashboard": "Total_Runoff_dashboard.png",
+      "maps": [
+        {
+          "file": "April.png",
+          "label": "April",
+          "role": "other"
+        },
+        {
+          "file": "August (2002).png",
+          "label": "August (2002)",
+          "role": "other"
+        },
+        {
+          "file": "August (2025*).png",
+          "label": "August (2025*)",
+          "role": "other"
+        },
+        {
+          "file": "August (Current).png",
+          "label": "August (Current)",
+          "role": "other"
+        },
+        {
+          "file": "July.png",
+          "label": "July",
+          "role": "other"
+        },
+        {
+          "file": "June.png",
+          "label": "June",
+          "role": "other"
+        },
+        {
+          "file": "May.png",
+          "label": "May",
+          "role": "other"
+        },
+        {
+          "file": "October (2019).png",
+          "label": "October (2019)",
+          "role": "other"
+        },
+        {
+          "file": "September (Forecast).png",
+          "label": "September (Forecast)",
+          "role": "other"
+        }
+      ]
+    },
+    {
+      "key": "Evapotranspiration",
+      "name": "Evapotranspiration",
+      "folder": "Evapotranspiration",
+      "description": "Monthly evapotranspiration as a percentile of the historical record.",
+      "dashboard": "Evapotranspiration_dashboard.png",
+      "maps": [
+        {
+          "file": "April.png",
+          "label": "April",
+          "role": "other"
+        },
+        {
+          "file": "August (2025*).png",
+          "label": "August (2025*)",
+          "role": "other"
+        },
+        {
+          "file": "August (Current).png",
+          "label": "August (Current)",
+          "role": "other"
+        },
+        {
+          "file": "July.png",
+          "label": "July",
+          "role": "other"
+        },
+        {
+          "file": "July (2002).png",
+          "label": "July (2002)",
+          "role": "other"
+        },
+        {
+          "file": "June.png",
+          "label": "June",
+          "role": "other"
+        },
+        {
+          "file": "June (2021).png",
+          "label": "June (2021)",
+          "role": "other"
+        },
+        {
+          "file": "May.png",
+          "label": "May",
+          "role": "other"
+        },
+        {
+          "file": "September (Forecast).png",
+          "label": "September (Forecast)",
+          "role": "other"
+        }
+      ]
+    }
+  ]
+}

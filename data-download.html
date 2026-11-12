@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-i18n="data_download.data_download_india_drought">Data Download | India Drought Monitor</title>
+<meta name="description" content="Download India Drought Monitor data: weekly CDI grids, SPI/SRI/SSMI indices, national time series and boundary files, free for research use."/>
+<link rel="canonical" href="https://indiadroughtmonitor.in/data-download.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="India Drought Monitor"/>
+<meta property="og:title" content="Data Download | India Drought Monitor"/>
+<meta property="og:description" content="Download India Drought Monitor data: weekly CDI grids, SPI/SRI/SSMI indices, national time series and boundary files, free for research use."/>
+<meta property="og:url" content="https://indiadroughtmonitor.in/data-download.html"/>
+<meta property="og:image" content="https://indiadroughtmonitor.in/assets/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Data Download | India Drought Monitor"/>
+<meta name="twitter:description" content="Download India Drought Monitor data: weekly CDI grids, SPI/SRI/SSMI indices, national time series and boundary files, free for research use."/>
+<meta name="twitter:image" content="https://indiadroughtmonitor.in/assets/og-image.png"/>
+<link href="favicon.ico" rel="icon" sizes="any"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="#da3910" name="theme-color"/>
+<link href="assets/styles.css" rel="stylesheet"/>
+<link href="assets/ai/idm-ai.css" rel="stylesheet"/>
+<script src="assets/i18n/i18n.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "India Drought Monitor \u2014 Combined Drought Index and related products",
+  "description": "Weekly gridded Combined Drought Index (CDI) for India with SPI, SRI and SSMI indices, a national drought-area time series, short-range CDI forecasts, and state/district boundary files.",
+  "url": "https://indiadroughtmonitor.in/data-download.html",
+  "sameAs": "https://indiadroughtmonitor.in/",
+  "keywords": ["drought","India","Combined Drought Index","CDI","SPI","SRI","SSMI","soil moisture","precipitation","hydrology"],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "creator": {"@type":"Organization","name":"India Drought Monitor","url":"https://indiadroughtmonitor.in/"},
+  "temporalCoverage": "2021-07/..",
+  "spatialCoverage": {"@type":"Place","name":"India","geo":{"@type":"GeoShape","box":"6.5 66.0 38.5 98.5"}},
+  "variableMeasured": ["Combined Drought Index (CDI)","Standardized Precipitation Index (SPI)","Standardized Runoff Index (SRI)","Standardized Soil Moisture Index (SSMI)"],
+  "distribution": [
+    {"@type":"DataDownload","encodingFormat":"text/plain","contentUrl":"https://indiadroughtmonitor.in/data/Current_CDI.txt","name":"Latest weekly CDI grid"},
+    {"@type":"DataDownload","encodingFormat":"text/plain","contentUrl":"https://indiadroughtmonitor.in/data/India_Drought_Area_Timeseries.txt","name":"National drought-area time series"},
+    {"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://indiadroughtmonitor.in/state_vector_boundaries.json","name":"State/UT boundaries"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" data-i18n="common_header.skip_to_content" href="#main">Skip to content</a>
+<header class="usdm-header"><div class="usdm-header-inner"><h1 class="usdm-title"><a data-i18n="common_header.india_drought_monitor" href="index.html">India Drought Monitor</a></h1></div></header>
+<nav aria-label="Primary" class="usdm-nav" data-i18n-attr="aria-label:data_download.primary">
+<div class="usdm-nav-inner">
+<a data-i18n="common_nav.current" href="index.html">Current</a>
+<a data-i18n="common_nav.maps" href="maps.html">Maps</a>
+<a class="active" data-i18n="common_nav.data" href="data.html">Data</a>
+<a data-i18n="common_nav.summary" href="summary.html">Summary</a>
+<a data-i18n="common_nav.forecast" href="forecast.html">Forecast</a>
+<a data-i18n="common_nav.hydrological_outlook" href="hydro.html">Hydrological Outlook</a>
+<a data-i18n="common_nav.about" href="about.html">About</a>
+<a data-i18n="common_nav.contact" href="contact.html">Contact</a>
+<a data-i18n="common_nav.disclaimer" href="disclaimer.html">Disclaimer</a>
+<a data-i18n="common_nav.publications" href="publications.html">Publications</a>
+</div>
+</nav>
+<main class="usdm-main" id="main">
+<div class="usdm-breadcrumbs"><a data-i18n="data_download.home" href="index.html">Home</a> <span class="sep">/</span> <a data-i18n="data_download.data" href="data.html">Data</a> <span class="sep">/</span> <span data-i18n="data_download.data_download">Data Download</span></div>
+<h1 class="page-title" data-i18n="data_download.data_download">Data Download</h1>
+<p data-i18n="data_download.all_india_drought_monitor_pr" data-i18n-html="1" class="page-lead">
+      All India Drought Monitor products are provided as plain-text gridded files. Each line is
+      <code>latitude longitude value</code> on a 0.25° grid. The Combined Drought Index also
+      has a weekly time series back to July 2021.
+    </p>
+<h2 data-i18n="data_download.current_grids">Current grids</h2>
+<table class="usdm-table">
+<thead><tr><th data-i18n="data_download.product">Product</th><th data-i18n="data_download.description">Description</th><th data-i18n="data_download.file">File</th></tr></thead>
+<tbody>
+<tr><td data-i18n="data_download.strong_combined_drought_inde" data-i18n-html="1"><strong>Combined Drought Index</strong></td><td data-i18n="data_download.latest_weekly_cdi_drier_0">Latest weekly CDI (drier &lt; 0)</td><td><a data-i18n="data_download.current_cdi_txt" download="" href="data/Current_CDI.txt">Current_CDI.txt</a></td></tr>
+<tr><td data-i18n="data_download.cdi_forecast_7_day">CDI forecast — 7 day</td><td data-i18n="data_download.expected_cdi_one_week_ahead">Expected CDI one week ahead</td><td><a data-i18n="data_download.future_cdi_7day_txt" download="" href="data/Future_CDI_7day.txt">Future_CDI_7day.txt</a></td></tr>
+<tr><td data-i18n="data_download.cdi_forecast_15_day">CDI forecast — 15 day</td><td data-i18n="data_download.expected_cdi_two_weeks_ahead">Expected CDI two weeks ahead</td><td><a data-i18n="data_download.future_cdi_15day_txt" download="" href="data/Future_CDI_15day.txt">Future_CDI_15day.txt</a></td></tr>
+<tr><td data-i18n="data_download.cdi_forecast_30_day">CDI forecast — 30 day</td><td data-i18n="data_download.expected_cdi_one_month_ahead">Expected CDI one month ahead</td><td><a data-i18n="data_download.future_cdi_30day_txt" download="" href="data/Future_CDI_30day.txt">Future_CDI_30day.txt</a></td></tr>
+</tbody>
+</table>
+<h2 data-i18n="data_download.standardised_indices">Standardised indices</h2>
+<table class="usdm-table">
+<thead><tr><th data-i18n="data_download.index">Index</th><th data-i18n="data_download.meaning">Meaning</th><th data-i18n="data_download.accumulation_windows">Accumulation windows</th></tr></thead>
+<tbody>
+<tr><td data-i18n="data_download.strong_spi_strong" data-i18n-html="1"><strong>SPI</strong></td><td data-i18n="data_download.standardised_precipitation_i">Standardised Precipitation Index</td>
+<td><a data-i18n="data_download.1mo" download="" href="data/SPI_1month.txt">1mo</a> · <a data-i18n="data_download.2mo" download="" href="data/SPI_2month.txt">2mo</a> · <a data-i18n="data_download.3mo" download="" href="data/SPI_3month.txt">3mo</a> · <a data-i18n="data_download.4mo" download="" href="data/SPI_4month.txt">4mo</a> · <a data-i18n="data_download.6mo" download="" href="data/SPI_6month.txt">6mo</a> · <a data-i18n="data_download.9mo" download="" href="data/SPI_9month.txt">9mo</a> · <a data-i18n="data_download.12mo" download="" href="data/SPI_12month.txt">12mo</a> · <a data-i18n="data_download.24mo" download="" href="data/SPI_24month.txt">24mo</a></td></tr>
+<tr><td data-i18n="data_download.strong_sri_strong" data-i18n-html="1"><strong>SRI</strong></td><td data-i18n="data_download.standardised_runoff_index">Standardised Runoff Index</td>
+<td><a data-i18n="data_download.1mo" download="" href="data/SRI_1month.txt">1mo</a> · <a data-i18n="data_download.2mo" download="" href="data/SRI_2month.txt">2mo</a> · <a data-i18n="data_download.3mo" download="" href="data/SRI_3month.txt">3mo</a> · <a data-i18n="data_download.4mo" download="" href="data/SRI_4month.txt">4mo</a> · <a data-i18n="data_download.6mo" download="" href="data/SRI_6month.txt">6mo</a> · <a data-i18n="data_download.9mo" download="" href="data/SRI_9month.txt">9mo</a> · <a data-i18n="data_download.12mo" download="" href="data/SRI_12month.txt">12mo</a> · <a data-i18n="data_download.24mo" download="" href="data/SRI_24month.txt">24mo</a></td></tr>
+<tr><td data-i18n="data_download.strong_ssmi_strong" data-i18n-html="1"><strong>SSMI</strong></td><td data-i18n="data_download.standardised_soil_moisture_i">Standardised Soil Moisture Index</td>
+<td><a data-i18n="data_download.1mo" download="" href="data/SSMI_1month.txt">1mo</a> · <a data-i18n="data_download.2mo" download="" href="data/SSMI_2month.txt">2mo</a> · <a data-i18n="data_download.3mo" download="" href="data/SSMI_3month.txt">3mo</a> · <a data-i18n="data_download.4mo" download="" href="data/SSMI_4month.txt">4mo</a> · <a data-i18n="data_download.6mo" download="" href="data/SSMI_6month.txt">6mo</a> · <a data-i18n="data_download.9mo" download="" href="data/SSMI_9month.txt">9mo</a> · <a data-i18n="data_download.12mo" download="" href="data/SSMI_12month.txt">12mo</a> · <a data-i18n="data_download.24mo" download="" href="data/SSMI_24month.txt">24mo</a></td></tr>
+</tbody>
+</table>
+<h2>Satellite-derived Indicators (Google Earth Engine)</h2>
+<p class="page-lead" style="font-size:14px;margin-bottom:12px;">Quantitative biophysical vegetation and moisture indices processed via Google Earth Engine from MODIS (MOD13Q1 / MOD09A1) with QA cloud masking and historical baseline normalization. Provided in standard 0.25° grid format alongside provenance JSON metadata.</p>
+<table class="usdm-table">
+<thead><tr><th>Indicator</th><th>Sensor / Collection</th><th>Grid File</th><th>Provenance Metadata</th></tr></thead>
+<tbody>
+<tr><td><strong>VCI (Vegetation Condition Index)</strong><br/><small>Canopy vigour relative to 2000–2025 baseline (%)</small></td><td>Terra / MODIS (MOD13Q1.061)</td><td><a download="" href="data/satellite/VCI_20260520.txt">VCI_20260520.txt</a></td><td><a download="" href="data/satellite/VCI_20260520.meta.json">VCI_20260520.meta.json</a></td></tr>
+<tr><td><strong>NDVI (Normalized Difference Veg Index)</strong><br/><small>Instantaneous greenness canopy vigour (-0.2 to 1.0)</small></td><td>Terra / MODIS (MOD13Q1.061)</td><td><a download="" href="data/satellite/NDVI_20260520.txt">NDVI_20260520.txt</a></td><td><a download="" href="data/satellite/NDVI_20260520.meta.json">NDVI_20260520.meta.json</a></td></tr>
+<tr><td><strong>NDMI (Normalized Difference Moisture Index)</strong><br/><small>Canopy liquid water content (-0.3 to 0.5)</small></td><td>Terra / MODIS (MOD09A1.061)</td><td><a download="" href="data/satellite/NDMI_20260520.txt">NDMI_20260520.txt</a></td><td><a download="" href="data/satellite/NDMI_20260520.meta.json">NDMI_20260520.meta.json</a></td></tr>
+</tbody>
+</table>
+<h2 data-i18n="data_download.time_series">Time series</h2>
+
+<table class="usdm-table">
+<thead><tr><th data-i18n="data_download.product">Product</th><th data-i18n="data_download.description">Description</th><th data-i18n="data_download.file">File</th></tr></thead>
+<tbody>
+<tr><td data-i18n="data_download.strong_national_drought_area" data-i18n-html="1"><strong>National drought area</strong></td><td data-i18n="data_download.weekly_of_india_in_each_clas">Weekly % of India in each class (year, month, day, then class shares)</td><td><a data-i18n="data_download.india_drought_area_timeserie" download="" href="data/India_Drought_Area_Timeseries.txt">India_Drought_Area_Timeseries.txt</a></td></tr>
+<tr><td data-i18n="data_download.weekly_cdi_frames">Weekly CDI frames</td><td data-i18n="data_download.one_grid_per_week_code_data" data-i18n-html="1">One grid per week, <code>data/Drough_TS/CDI_YYYYMMDD.txt</code></td><td><a id="cdi-latest-link" data-i18n="data_download.latest_week" download="" href="data/Drough_TS/CDI_20260520.txt">latest week</a></td></tr>
+</tbody>
+</table>
+<h2 data-i18n="data_download.boundaries">Boundaries</h2>
+<table class="usdm-table">
+<thead><tr><th data-i18n="data_download.file">File</th><th data-i18n="data_download.description">Description</th></tr></thead>
+<tbody>
+<tr><td><a data-i18n="data_download.state_vector_boundaries_json" download="" href="state_vector_boundaries.json">state_vector_boundaries.json</a></td><td data-i18n="data_download.state_ut_polygon_paths_with">State / UT polygon paths with names and ids</td></tr>
+<tr><td><a data-i18n="data_download.states_with_boundaries_csv" download="" href="states_with_boundaries.csv">states_with_boundaries.csv</a></td><td data-i18n="data_download.rasterised_state_id_grid_0_0">Rasterised state-id grid (0.0625°)</td></tr>
+<tr><td><a data-i18n="data_download.india_mainland_boundary_csv" download="" href="india_mainland_boundary.csv">india_mainland_boundary.csv</a></td><td data-i18n="data_download.national_outline">National outline</td></tr>
+</tbody>
+</table>
+<div class="alert-info" data-i18n="data_download.please_cite_the_strong_india" data-i18n-html="1" style="margin-top:24px;">
+      Please cite the <strong>India Drought Monitor</strong> when using these data in publications.
+    </div>
+<h2>Licence &amp; citation</h2>
+<div class="alert-info" style="margin-top:8px;">
+<p style="margin:0 0 8px;"><strong>Licence.</strong> Unless stated otherwise, these data are released under a <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">Creative Commons Attribution 4.0 International (CC BY 4.0)</a> licence &mdash; you may share and adapt them, including commercially, with attribution.</p>
+<p style="margin:0 0 8px;"><strong>Suggested citation.</strong> <em>India Drought Monitor &mdash; Combined Drought Index and related products.</em> indiadroughtmonitor.in (accessed YYYY-MM-DD).</p>
+<p style="margin:0;"><strong>Weekly archive.</strong> Every weekly grid is available at the same path for any week from July 2021 onward &mdash; substitute the date in <code>data/Drough_TS/CDI_YYYYMMDD.txt</code> (for example <code>data/Drough_TS/CDI_20260603.txt</code>).</p>
+</div>
+</main>
+<footer class="usdm-footer">
+<div class="usdm-footer-inner">
+<div class="footer-brand">
+<p class="partner-blurb" data-i18n="common_footer.the_india_drought_monitor_is">
+        The India Drought Monitor draws on hydro-meteorological data from the
+        India Meteorological Department and the Central Water Commission, satellite products
+        from ISRO/NRSC, and global datasets from NASA.
+      </p>
+</div>
+<div class="contact-block">
+<div>
+<h3 data-i18n="common_footer.contact_us">Contact Us</h3>
+<p data-i18n="common_footer.portal_inquiries">For portal inquiries, feedback, or data requests, please visit the contact page.</p>
+<p><a data-i18n="common_footer.contact_us" href="contact.html">Get in touch →</a></p>
+</div>
+<div>
+<h3 data-i18n="common_footer.maps">Maps</h3>
+<ul>
+<li><a data-i18n="common_footer.current_map" href="index.html">Current Map</a></li>
+<li><a data-i18n="common_footer.compare_two_weeks" href="compare.html">Compare Two Weeks</a></li>
+<li><a data-i18n="common_footer.comparison_slider" href="slider.html">Comparison Slider</a></li>
+<li><a data-i18n="common_footer.animations" href="animations.html">Animations</a></li>
+<li><a data-i18n="common_footer.map_archive" href="archive.html">Map Archive</a></li>
+<li><a data-i18n="common_footer.hydromet_conditions" href="conditions.html">Hydrometeorological Conditions</a></li>
+</ul>
+</div>
+<div>
+<h3 data-i18n="common_footer.hydrological_outlook">Hydrological Outlook</h3>
+<ul>
+<li><a data-i18n="common_footer.dashboards" href="hydro.html">Dashboards</a></li>
+<li><a data-i18n="common_footer.individual_maps" href="hydro-maps.html">Individual Maps</a></li>
+<li><a data-i18n="common_footer.pdf_reports" href="hydro-reports.html">PDF Reports</a></li>
+</ul>
+</div>
+<div>
+<h3 data-i18n="common_footer.resources">Resources</h3>
+<ul>
+<li><a data-i18n="common_footer.data" href="data.html">Data</a></li>
+<li><a data-i18n="common_footer.national_summary" href="summary.html">National Summary</a></li>
+<li><a data-i18n="common_footer.forecast" href="forecast.html">Forecast</a></li>
+<li><a data-i18n="common_footer.forecast_outlook" href="forecast-summary.html">Forecast Outlook (PDF)</a></li>
+<li><a data-i18n="common_footer.what_is_the_idm" href="about.html">What is the IDM?</a></li>
+<li><a data-i18n="common_footer.contact_us" href="contact.html">Contact Us</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-disclaimer"><span data-i18n="common_footer.disclaimer_short">The India Drought Monitor’s forecasts and indices are based on continuously evolving science and are provided “as is”, without warranties of any kind. Use of the content is entirely at your own risk.</span> <a data-i18n="common_footer.read_full_disclaimer" href="disclaimer.html">Read the full disclaimer →</a></div>
+<div class="footer-copy" data-i18n="common_footer.2026_india_drought_monitor">
+        © 2026 India Drought Monitor · For research and demonstration purposes
+      </div>
+</div>
+</footer>
+<script src="assets/vendor/papaparse.min.js"></script>
+<script src="assets/vendor/alasql.min.js"></script>
+<script src="assets/ai/idm-ai.js"></script>
+<script src="assets/ai/idm-chatbot.js"></script>
+<!-- Keep the "latest week" CDI link pointing at the newest grid in the manifest. -->
+<script src="assets/interactive/cdi-manifest.js"></script>
+<script>
+  (function () {
+    function setLatest() {
+      var a = document.getElementById("cdi-latest-link");
+      var L = window.IDM_CDI_DATES;
+      if (a && L && L.length) {
+        a.href = "data/Drough_TS/CDI_" + ("" + L[L.length - 1]).replace(/-/g, "") + ".txt";
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", setLatest);
+    } else { setLatest(); }
+  })();
+</script>
+</body></html>

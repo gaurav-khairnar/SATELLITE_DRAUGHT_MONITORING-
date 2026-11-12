@@ -1,0 +1,27 @@
+# scratch dirs the PDF build uses
+.pdf_build/
+.pdf_dashboards/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# intermediate per-language/per-week build dirs (regenerated each run;
+# the finished PDFs/txt live alongside these and are committed, the
+# _build working dirs should not be)
+**/_build/
+data/summaries/_build/
+data/forecast_summaries/_build/
+
+# macOS cruft
+.DS_Store
+
+# Secrets and credentials
+.env
+.env.local
+*.key.json
+*credentials*.json
+config/*.json
+
+# Large satellite rasters (keep ASCII grids and metadata tracked)
+data/satellite/raster/

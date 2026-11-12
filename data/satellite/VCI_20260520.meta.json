@@ -1,0 +1,46 @@
+{
+  "$schema": "https://indiadroughtmonitor.in/schemas/satellite-product-v1.json",
+  "schema_version": "1.0.0",
+  "product_name": "Satellite VCI Drought Product",
+  "indicator": "VCI",
+  "platform_source": "IDM Satellite Simulator (Offline)",
+  "is_live_gee": false,
+  "processing_status": "simulated_offline_mock",
+  "satellite": "Terra",
+  "sensor": "MODIS",
+  "collection_id": "MODIS/061/MOD13Q1",
+  "observation_date": "2026-05-20",
+  "observation_window_days": 16,
+  "processing_timestamp_utc": "2026-09-23T11:39:25.439450+00:00",
+  "spatial_resolution": {
+    "output_grid_deg": 0.25,
+    "approx_output_resolution_km": 27.75,
+    "native_sensor_resolution_m": 250,
+    "crs": "EPSG:4326 (WGS84 Equirectangular)"
+  },
+  "quality_control": {
+    "qa_mask_policy": "strict",
+    "qa_band": "SummaryQA (MOD13Q1)",
+    "clear_sky_threshold": "SummaryQA == 0",
+    "nodata_retained_as_nan": true
+  },
+  "baseline_period": "2000-2025",
+  "statistics": {
+    "valid_cells": 4476,
+    "total_cells": 4537,
+    "coverage_pct": 98.66,
+    "mean": 41.7815,
+    "std": 14.898,
+    "min": 1.9,
+    "max": 100.0,
+    "classes": {
+      "D4": 17,
+      "D3": 260,
+      "D2": 781,
+      "D1": 1045,
+      "D0": 1124,
+      "NONE": 1249
+    }
+  },
+  "limitations_and_disclaimer": "Vegetation indices reflect instantaneous canopy vigour and moisture content. Depressed VCI or NDVI can result from cloud shadow artifacts, pest outbreaks, fallow agricultural rotations, or hydrological deficit. VCI is not a statutory drought declaration. Regional and seasonal ground verification is required."
+}
